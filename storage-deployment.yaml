@@ -1,0 +1,20 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cnfs-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cnfs-storage
+  template:
+    metadata:
+      labels:
+        app: cnfs-storage
+    spec:
+      containers:
+        - name: storage
+          image: ghcr.io/Bhoomi-1511/cloud-native-file-storage-storage:latest  # <-- change this
+          ports:
+            - containerPort: 8081
